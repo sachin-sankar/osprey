@@ -1,0 +1,41 @@
+# osprey example configuration.
+# Copy to $XDG_CONFIG_HOME/osprey/config.toml (or ~/.config/osprey/config.toml)
+# and fill in your values.
+
+# URL that returns your public IP when you have real internet.
+check_url      = "http://checkip.amazonaws.com"
+check_interval = "15s"      # how often to run the connectivity check
+check_timeout  = "5s"       # per-check HTTP timeout
+connect_timeout = "30s"     # how long to wait for a wifi connection attempt
+
+# captive-portal script: per-network timeout
+captive_timeout = "60s"
+
+# which wifi interface to use; empty = auto-detect
+interface = ""
+
+# how the per-check wifi scan is done: auto, yes (force rescan) or no
+wifi_rescan = "auto"
+
+# switch to a higher-priority network when one is in range
+auto_upgrade       = true
+upgrade_min_signal = 25     # ignore networks weaker than this (0-100)
+upgrade_cooldown   = "5m"   # after a failed switch, don't retry for this long
+
+# log_level = "info"       # debug, info, warn or error
+# log_file = "/var/log/osprey.log"  # optional; logs always go to stderr too
+
+[discord]
+# Discord channel webhook for state-change embeds.
+webhook_url = ""
+
+# Order = priority. First entry is the most preferred.
+# ssid is also the NetworkManager connection name if one already exists.
+[[networks]]
+ssid = "Home"
+password = "secret"
+
+[[networks]]
+ssid = "Office"
+# run this (file or shell line) after connecting, if the portal is down
+# captive_script = "wifi_auto_login.sh"
