@@ -1,6 +1,5 @@
 <img src="docs/banner.svg" alt="osprey" width="600">
 
-# osprey
 
 osprey keeps your wifi connection on the best network you approve, and tells
 you when anything changes.
